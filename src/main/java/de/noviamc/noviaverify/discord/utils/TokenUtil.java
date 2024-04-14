@@ -11,13 +11,13 @@ public class TokenUtil {
     private final Map<String, ScheduledFuture<?>> tokenList = new HashMap<>();
 
     public String createToken() {
-        String token = UUID.randomUUID().toString().split("-")[0];
+        String token = UUID.randomUUID().toString().split("-")[1];
         this.removeTokenWithDelay(token);
         return token;
     }
 
     private void removeTokenWithDelay(String token) {
-        NoviaVerify.getInstance().getBungeeAPI().getScheduler().asyncSchedule(() -> tokenList.remove(token), 120, TimeUnit.SECONDS);
+        NoviaVerify.getInstance().getBungeeAPI().getScheduler().asyncSchedule(() -> tokenList.remove(token), 90, TimeUnit.SECONDS);
     }
 
     private void removeToken(String token) {
