@@ -82,7 +82,7 @@
     <dependency>
       <groupId>com.github.NoviaMC</groupId>
       <artifactId>NoviaBungeeAPI</artifactId>
-      <version>v1.2.0</version>
+      <version>v1.2.2</version>
       <scope>provided</scope>
     </dependency>
   </dependencies>
