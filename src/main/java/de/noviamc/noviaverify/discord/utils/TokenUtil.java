@@ -20,10 +20,14 @@ public class TokenUtil {
         NoviaVerify.getInstance().getBungeeAPI().getScheduler().asyncSchedule(() -> tokenList.remove(token), 90, TimeUnit.SECONDS);
     }
 
-    private void removeToken(String token) {
+    public void removeToken(String token) {
         if(this.tokenList.containsKey(token)) {
             this.tokenList.get(token).cancel(false);
             this.tokenList.remove(token);
         }
+    }
+
+    public boolean exits(String token) {
+        return this.tokenList.containsKey(token);
     }
 }
