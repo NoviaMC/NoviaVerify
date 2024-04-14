@@ -10,9 +10,9 @@ import java.util.Map;
 
 public class SettingService {
 
-    private NoviaVerify plugin;
+    private final NoviaVerify plugin;
 
-    private Map<String, Object> settings;
+    private final Map<String, Object> settings;
 
     public SettingService(NoviaVerify plugin) {
         this.plugin = plugin;

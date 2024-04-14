@@ -11,7 +11,7 @@ import java.util.Arrays;
 
 public class DiscordService {
 
-    private NoviaVerify plugin;
+    private final NoviaVerify plugin;
 
     private JDA jda;
 
