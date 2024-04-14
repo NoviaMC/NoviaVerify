@@ -1,4 +1,4 @@
-package de.noviamc.noviaverify.services;
+package de.noviamc.noviaverify.discord.services;
 
 import de.noviamc.noviaverify.NoviaVerify;
 import net.dv8tion.jda.api.JDA;
@@ -25,7 +25,7 @@ public class DiscordService {
     private void connect() {
         String token = this.plugin.getSettingService().getSettingValue("token").toString();
         if(token == null || token.isEmpty()) {
-            throw new RuntimeException("\"token\" in settings.json is null");
+            throw new RuntimeException("\"token\" in settings.json is null.");
         }
 
         this.jdaBuilder = JDABuilder.createDefault(token, Arrays.asList(GatewayIntent.values()));

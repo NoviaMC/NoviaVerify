@@ -1,8 +1,8 @@
 package de.noviamc.noviaverify;
 
 import de.noviamc.noviabungeeapi.NoviaBungeeAPI;
-import de.noviamc.noviaverify.services.DiscordService;
-import de.noviamc.noviaverify.services.SettingService;
+import de.noviamc.noviaverify.discord.services.DiscordService;
+import de.noviamc.noviaverify.discord.services.SettingService;
 import net.md_5.bungee.api.plugin.Plugin;
 
 import java.io.File;

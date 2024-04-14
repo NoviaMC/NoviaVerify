@@ -1,8 +1,8 @@
-package de.noviamc.noviaverify.services;
+package de.noviamc.noviaverify.discord.services;
 
 import de.noviamc.noviabungeeapi.json.Json;
 import de.noviamc.noviaverify.NoviaVerify;
-import de.noviamc.noviaverify.file.File;
+import de.noviamc.noviaverify.discord.file.File;
 
 import java.util.HashMap;
 import java.util.List;
