@@ -13,11 +13,15 @@ public final class NoviaVerify extends Plugin {
     private final File discordVerifyDirectory = new File("/verify/discord");
     private final File discordSettingFile = new File("/verify/discord/settings.json");
 
+    private static NoviaVerify instance;
+
     private DiscordSettingService discordSettingService;
     private DiscordService discordService;
 
     @Override
     public void onEnable() {
+        instance = this;
+
         try {
             this.createFiles();
         } catch (IOException e) {
@@ -59,5 +63,9 @@ public final class NoviaVerify extends Plugin {
 
     public NoviaBungeeAPI getBungeeAPI() {
         return NoviaBungeeAPI.getInstance();
+    }
+
+    public static NoviaVerify getInstance() {
+        return instance;
     }
 }
