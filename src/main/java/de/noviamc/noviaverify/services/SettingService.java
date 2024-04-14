@@ -1,8 +1,8 @@
-package de.noviamc.noviadiscordverify.services;
+package de.noviamc.noviaverify.services;
 
 import de.noviamc.noviabungeeapi.json.Json;
-import de.noviamc.noviadiscordverify.NoviaDiscordVerify;
-import de.noviamc.noviadiscordverify.file.File;
+import de.noviamc.noviaverify.NoviaVerify;
+import de.noviamc.noviaverify.file.File;
 
 import java.util.HashMap;
 import java.util.List;
@@ -10,11 +10,11 @@ import java.util.Map;
 
 public class SettingService {
 
-    private NoviaDiscordVerify plugin;
+    private NoviaVerify plugin;
 
     private Map<String, Object> settings;
 
-    public SettingService(NoviaDiscordVerify plugin) {
+    public SettingService(NoviaVerify plugin) {
         this.plugin = plugin;
         this.settings = new HashMap<>();
         this.load();
@@ -36,7 +36,16 @@ public class SettingService {
 
     private void loadDefaults() {
         if(!this.settings.containsKey("token")) {
-            this.settings.put("token", "token")
+            this.settings.put("token", "value");
         }
+    }
+
+    public void setSettingValue(String identifier, Object value) {
+        this.settings.remove(identifier);
+        this.settings.put(identifier, value);
+    }
+
+    public Object getSettingValue(String identifier) {
+        return this.settings.get(identifier);
     }
 }

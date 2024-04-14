@@ -1,4 +1,4 @@
-package de.noviamc.noviadiscordverify.file;
+package de.noviamc.noviaverify.file;
 
 public class File {
 
