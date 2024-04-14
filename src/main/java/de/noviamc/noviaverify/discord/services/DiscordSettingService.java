@@ -8,13 +8,13 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class SettingService {
+public class DiscordSettingService {
 
     private final NoviaVerify plugin;
 
     private final Map<String, Object> settings;
 
-    public SettingService(NoviaVerify plugin) {
+    public DiscordSettingService(NoviaVerify plugin) {
         this.plugin = plugin;
         this.settings = new HashMap<>();
         this.load();
@@ -23,7 +23,7 @@ public class SettingService {
     private void load() {
         this.settings.clear();
 
-        File.Setting[] settings = new Json().fromJson(this.plugin.getSettingFile(), File.Setting[].class);
+        File.Setting[] settings = new Json().fromJson(this.plugin.getDiscordSettingFile(), File.Setting[].class);
         if(settings != null) {
             List<File.Setting> settingList = List.of(settings);
             for(File.Setting setting : settingList) {

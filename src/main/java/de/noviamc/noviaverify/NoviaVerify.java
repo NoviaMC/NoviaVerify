@@ -2,7 +2,7 @@ package de.noviamc.noviaverify;
 
 import de.noviamc.noviabungeeapi.NoviaBungeeAPI;
 import de.noviamc.noviaverify.discord.services.DiscordService;
-import de.noviamc.noviaverify.discord.services.SettingService;
+import de.noviamc.noviaverify.discord.services.DiscordSettingService;
 import net.md_5.bungee.api.plugin.Plugin;
 
 import java.io.File;
@@ -11,9 +11,9 @@ import java.io.IOException;
 public final class NoviaVerify extends Plugin {
 
     private final File discordVerifyDirectory = new File("/verify/discord");
-    private final File settingFile = new File("/verify/discord/settings.json");
+    private final File discordSettingFile = new File("/verify/discord/settings.json");
 
-    private SettingService settingService;
+    private DiscordSettingService discordSettingService;
     private DiscordService discordService;
 
     @Override
@@ -24,7 +24,7 @@ public final class NoviaVerify extends Plugin {
             throw new RuntimeException(e);
         }
 
-        this.settingService = new SettingService(this);
+        this.discordSettingService = new DiscordSettingService(this);
         this.discordService = new DiscordService(this);
     }
 
@@ -34,7 +34,7 @@ public final class NoviaVerify extends Plugin {
             boolean ignored = discordVerifyEndDirectory.mkdirs();
         }
 
-        File endSettingFile = new File(this.getBungeeAPI().getDataFolder().getPath() + this.settingFile.getPath());
+        File endSettingFile = new File(this.getBungeeAPI().getDataFolder().getPath() + this.discordSettingFile.getPath());
         if(!endSettingFile.exists()) {
             boolean ignored = endSettingFile.createNewFile();
         }
@@ -45,12 +45,16 @@ public final class NoviaVerify extends Plugin {
         this.discordService.disconnect();
     }
 
-    public SettingService getSettingService() {
-        return settingService;
+    public DiscordService getDiscordService() {
+        return discordService;
     }
 
-    public File getSettingFile() {
-        return settingFile;
+    public DiscordSettingService getSettingService() {
+        return discordSettingService;
+    }
+
+    public File getDiscordSettingFile() {
+        return discordSettingFile;
     }
 
     public NoviaBungeeAPI getBungeeAPI() {

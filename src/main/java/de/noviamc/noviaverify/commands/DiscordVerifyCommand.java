@@ -2,6 +2,7 @@ package de.noviamc.noviaverify.commands;
 
 import de.noviamc.noviaverify.NoviaVerify;
 import net.md_5.bungee.api.CommandSender;
+import net.md_5.bungee.api.chat.ComponentBuilder;
 import net.md_5.bungee.api.connection.ProxiedPlayer;
 import net.md_5.bungee.api.plugin.Command;
 import net.md_5.bungee.api.plugin.TabExecutor;
@@ -21,6 +22,10 @@ public class DiscordVerifyCommand extends Command implements TabExecutor {
     @Override
     public void execute(CommandSender sender, String[] args) {
         if(!(sender instanceof ProxiedPlayer player)) return;
+
+        if(!player.hasPermission("noviamc.command.discord.verify")) {
+            player.sendMessage(new ComponentBuilder(this.plugin.getBungeeAPI().getMessage().getNoPermission()).create());
+        }
     }
 
     @Override
