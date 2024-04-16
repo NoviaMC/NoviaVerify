@@ -27,5 +27,21 @@ public class File {
             this.password = password;
             this.database = database;
         }
+
+        public String getHost() {
+            return host;
+        }
+
+        public String getUser() {
+            return user;
+        }
+
+        public String getPassword() {
+            return password;
+        }
+
+        public String getDatabase() {
+            return database;
+        }
     }
 }
