@@ -13,12 +13,15 @@ public class DiscordService {
 
     private final NoviaVerify plugin;
 
+    private final DiscordDatabaseService discordDatabaseService;
+
     private JDA jda;
 
     private JDABuilder jdaBuilder;
 
     public DiscordService(NoviaVerify plugin) {
         this.plugin = plugin;
+        this.discordDatabaseService = new DiscordDatabaseService(this.plugin);
         this.connect();
     }
 
@@ -70,5 +73,9 @@ public class DiscordService {
 
     public JDABuilder getJdaBuilder() {
         return this.jdaBuilder;
+    }
+
+    public DiscordDatabaseService getDiscordDatabaseService() {
+        return discordDatabaseService;
     }
 }
