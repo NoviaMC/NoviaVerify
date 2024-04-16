@@ -13,6 +13,8 @@ public final class NoviaVerify extends Plugin {
     private final File discordVerifyDirectory = new File("/verify/discord");
     private final File discordSettingFile = new File("/verify/discord/settings.json");
 
+    private final File mysqlFile = new File("/verify/discord/mysql.json");
+
     private static NoviaVerify instance;
 
     private DiscordSettingService discordSettingService;
@@ -36,6 +38,11 @@ public final class NoviaVerify extends Plugin {
         File discordVerifyEndDirectory = new File(this.getBungeeAPI().getDataFolder().getPath() + this.discordVerifyDirectory.getPath());
         if(!discordVerifyEndDirectory.exists()) {
             boolean ignored = discordVerifyEndDirectory.mkdirs();
+        }
+
+        File mysqlEndFile = new File(this.getBungeeAPI().getDataFolder().getPath() + this.mysqlFile.getPath());
+        if(!mysqlEndFile.exists()) {
+            boolean ignored = mysqlEndFile.createNewFile();
         }
 
         File endSettingFile = new File(this.getBungeeAPI().getDataFolder().getPath() + this.discordSettingFile.getPath());
