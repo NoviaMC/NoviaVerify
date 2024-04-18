@@ -12,6 +12,9 @@ public class TokenUtil {
 
     public String createToken() {
         String token = UUID.randomUUID().toString().split("-")[1];
+        if(this.tokenList.containsKey(token)) {
+           return null;
+        }
         this.removeTokenWithDelay(token);
         return token;
     }
