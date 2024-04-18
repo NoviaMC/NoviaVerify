@@ -40,6 +40,10 @@ public final class NoviaVerify extends Plugin {
         this.init();
     }
 
+    private void init() {
+        this.getProxy().getPluginManager().registerCommand(this, new DiscordVerifyCommand(this));
+    }
+
     private void createFiles() throws IOException {
         File discordVerifyEndDirectory = new File(this.getBungeeAPI().getDataFolder().getPath() + this.discordVerifyDirectory.getPath());
         if(!discordVerifyEndDirectory.exists()) {
