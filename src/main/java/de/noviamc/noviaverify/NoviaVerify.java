@@ -1,8 +1,10 @@
 package de.noviamc.noviaverify;
 
 import de.noviamc.noviabungeeapi.NoviaBungeeAPI;
+import de.noviamc.noviaverify.commands.DiscordVerifyCommand;
 import de.noviamc.noviaverify.discord.services.DiscordService;
 import de.noviamc.noviaverify.discord.services.DiscordSettingService;
+import de.noviamc.noviaverify.discord.services.DiscordVerifyService;
 import net.md_5.bungee.api.plugin.Plugin;
 
 import java.io.File;
@@ -19,6 +21,7 @@ public final class NoviaVerify extends Plugin {
 
     private DiscordSettingService discordSettingService;
     private DiscordService discordService;
+    private DiscordVerifyService discordVerifyService;
 
     @Override
     public void onEnable() {
@@ -32,6 +35,9 @@ public final class NoviaVerify extends Plugin {
 
         this.discordSettingService = new DiscordSettingService(this);
         this.discordService = new DiscordService(this);
+        this.discordVerifyService = new DiscordVerifyService(this);
+
+        this.init();
     }
 
     private void createFiles() throws IOException {
@@ -54,6 +60,10 @@ public final class NoviaVerify extends Plugin {
     @Override
     public void onDisable() {
         this.discordService.disconnect();
+    }
+
+    public DiscordVerifyService getDiscordVerifyService() {
+        return discordVerifyService;
     }
 
     public DiscordService getDiscordService() {
